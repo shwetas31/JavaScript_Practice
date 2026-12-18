@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Asynchronous JS</h1>
+    <button id="start">START</button>
+    <button id="stop">STOP</button>
+
+</body>
+<script>
+setInterval(function(){
+    console.log('Shweta',Date.now());
+},5000)
+
+const sayDate = function (str){
+    console.log(str,Date.now() );
+    }
+
+    let nameStart ;
+    
+    document.querySelector('#start').addEventListener('click',function(){
+        if(!nameStart){
+        nameStart = setInterval(sayDate, 5000, "Hello Shweta ❤️");
+        console.log('Interval Started...😊');}
+        
+    });
+    document.querySelector('#stop').addEventListener('click',function(){
+        clearInterval(nameStart);
+        nameStart = null;
+        console.log('Interval Stoped...😒');
+        
+    });
+</script>
+</html>
